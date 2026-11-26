@@ -361,7 +361,7 @@ Steps are listed approximately in build order; the Phase 2 run order is fixed in
     *   Runtime: `openai`, `pydantic`, `pydantic-settings`, `typer`, `pyyaml`, `numpy`, `pandas`, `pyarrow`, `pymupdf`, `tokenizers`, `mlflow-skinny`, `httpx`, `feedparser`.
     *   Dev group: `pytest`, `pytest-cov`, `ruff`, `pre-commit`, `scikit-learn` (reference kappa in tests only).
     *   Optional group `ragas`: `ragas`, pinned in `uv.lock` when first installed in Phase 2. Not installed in CI.
-    *   Ruff: defaults plus import sorting, line length 100. PyTorch and MLX are not added until Phase 4.
+    *   Ruff: defaults plus import sorting, line length 100. PyTorch is not added until Phase 3 (an optional dependency group, with `device.py`, for the in-process reranker); MLX not until Phase 4.
 
 #### 0.2 `.python-version` (Create)
 
