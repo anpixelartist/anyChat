@@ -404,7 +404,7 @@ Steps are listed approximately in build order; the Phase 2 run order is fixed in
 #### 0.8 `.github/workflows/ci.yml` (Create)
 
 *   **Type / Scope**: CI on Ubuntu.
-*   **Proposed Changes**: On push and pull request: install uv; `uv sync --frozen` (without the `ragas` group); `uv run ruff check`; `uv run ruff format --check`; `uv run pytest --cov=src/rag --cov-fail-under=80`. No model server. Timeout 15 minutes.
+*   **Proposed Changes**: On push and pull request: install uv; `uv sync --locked` (without the `ragas` group; fails the build if `uv.lock` is out of date with `pyproject.toml`); `uv run ruff check`; `uv run ruff format --check`; `uv run pytest --cov=src/rag --cov-fail-under=80`. No model server. Timeout 15 minutes.
 
 #### 0.9 `docs/setup-mac.md` (Create)
 
@@ -834,7 +834,7 @@ Steps are listed approximately in build order; the Phase 2 run order is fixed in
 
 ### Verification Plan
 
-*   **Build:** `uv sync --frozen` succeeds on the Mac and on Ubuntu CI.
+*   **Build:** `uv sync --locked` succeeds on the Mac and on Ubuntu CI.
 *   **Tests:** `uv run pytest --cov=src/rag --cov-fail-under=80` passes on both, with no model server. `cli.py` and `eval/review_tui.py` are excluded from coverage. These modules need 100% line coverage: `index/bm25.py`, `eval/matching.py`, `eval/retrieval_metrics.py`, `eval/scoring.py`, `eval/stats.py`.
 *   **Static analysis:** `uv run ruff check` and `uv run ruff format --check` pass.
 *   **Phase 0 done:** `rag download` produces 150 PDFs that match the lock file's hashes; `rag chat` passes the smoke test; tokens per second for each model is recorded.

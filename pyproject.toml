@@ -31,6 +31,8 @@ packages = ["src/rag"]
 
 [tool.ruff]
 line-length = 100
+# Ruff also formats code blocks in Markdown; guides, design and reports are prose, not code.
+extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
 extend-select = ["I"]

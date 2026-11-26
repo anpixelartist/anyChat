@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6  # keep equal to the ruff version in uv.lock
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=5120]
+
+  - repo: local
+    hooks:
+      - id: block-env-file
+        name: Block committing .env
+        language: fail
+        entry: ".env holds machine-specific settings and must never be committed. Unstage it: git rm --cached .env"
+        files: ^\.env$
