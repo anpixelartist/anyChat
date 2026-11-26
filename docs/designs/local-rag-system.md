@@ -388,7 +388,7 @@ Steps are listed approximately in build order; the Phase 2 run order is fixed in
 *   **Type / Scope**: Task runner.
 *   **Proposed Changes**:
     *   `setup` (uv sync, pre-commit install).
-    *   `ollama-env` (re-applies the Ollama settings with `launchctl setenv`; needed after every reboot).
+    *   `ollama-env` (installs `docs/ollama/com.rag.ollama.plist.template` as a user LaunchAgent with the Ollama settings built in, replacing Homebrew's `brew services` agent, and restarts the server; settings survive reboots). `ollama-status` shows the running server's settings.
     *   `ollama-import GGUF=<path>` (fills the Modelfile template and runs `ollama create`).
     *   `lint`, `test`, `mlflow-ui` (`uvx mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001`).
     *   `download`.
@@ -410,8 +410,8 @@ Steps are listed approximately in build order; the Phase 2 run order is fixed in
 
 *   **Type / Scope**: Documentation.
 *   **Proposed Changes**: Setup steps:
-    1.  `brew install --cask ollama` (the app); start it.
-    2.  `make ollama-env` sets `OLLAMA_MAX_LOADED_MODELS=1`, `OLLAMA_KEEP_ALIVE=2m` and `OLLAMA_CONTEXT_LENGTH=8192`, then restarts Ollama. These settings are lost on reboot, so run it again after each restart.
+    1.  `brew install ollama` (the command-line formula, not the app). Do not use `brew services` for it.
+    2.  `make ollama-env` installs a LaunchAgent that runs `ollama serve` at login with `OLLAMA_MAX_LOADED_MODELS=1`, `OLLAMA_KEEP_ALIVE=2m`, `OLLAMA_CONTEXT_LENGTH=8192`, `OLLAMA_FLASH_ATTENTION=1` and `OLLAMA_KV_CACHE_TYPE=q8_0`. The settings live in the plist, so they survive reboots; re-run only after changing the template. (Chosen over `launchctl setenv`, which is lost on reboot while Homebrew's agent silently restarts Ollama on defaults.)
     3.  Answer model: if OpenWhispr's GGUF is present (`~/.cache/openwhispr/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf`, downloaded by the OpenWhispr dictation app), run `make ollama-import GGUF=<that path>`. Ollama copies it (about 3 GB more disk) and OpenWhispr's file is untouched. Otherwise, or if the import fails, run `ollama pull qwen3.5:4b` and use that name in the configs.
     4.  `ollama pull nomic-embed-text`.
     5.  `make setup && make test`.
