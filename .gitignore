@@ -1,0 +1,27 @@
+# Secrets and machine-specific settings
+.env
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Large or regenerable data (PDFs, indexes, run outputs)
+data/
+runs/
+
+# MLflow local tracking
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Generated from docs/Modelfile.qwen4b.template (contains a machine-specific path)
+docs/Modelfile.qwen4b
+
+# macOS
+.DS_Store
