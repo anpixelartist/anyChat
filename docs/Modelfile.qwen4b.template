@@ -1,0 +1,5 @@
+# Filled by `make ollama-import GGUF=<absolute path>` into docs/Modelfile.qwen4b (git-ignored).
+# No TEMPLATE line: the GGUF's built-in chat template is used.
+FROM {{GGUF_PATH}}
+PARAMETER num_ctx 8192
+PARAMETER temperature 0

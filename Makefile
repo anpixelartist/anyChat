@@ -6,7 +6,7 @@ OLLAMA_PLIST = $(HOME)/Library/LaunchAgents/$(OLLAMA_LABEL).plist
 OLLAMA_LOG = $(HOME)/Library/Logs/ollama-rag.log
 USER_ID = $(shell id -u)
 
-.PHONY: setup ollama-env ollama-status lint test
+.PHONY: setup ollama-env ollama-status ollama-import lint test
 
 ## Install the locked environment and the git hooks
 setup:
@@ -28,6 +28,13 @@ ollama-env:
 ollama-status:
 	@launchctl print gui/$(USER_ID)/$(OLLAMA_LABEL) | grep -E 'state =|pid =|OLLAMA_'
 	@ollama ps
+
+## Import a local GGUF as the answer model: make ollama-import GGUF=$$HOME/path/to/model.gguf
+ollama-import:
+	@test -n "$(GGUF)" || { echo 'Usage: make ollama-import GGUF=/absolute/path/to/model.gguf'; exit 1; }
+	@test -f "$(GGUF)" || { echo 'GGUF not found: $(GGUF)'; exit 1; }
+	sed 's|{{GGUF_PATH}}|$(abspath $(GGUF))|' docs/Modelfile.qwen4b.template > docs/Modelfile.qwen4b
+	ollama create qwen3.5-4b -f docs/Modelfile.qwen4b
 
 lint:
 	uv run ruff check
